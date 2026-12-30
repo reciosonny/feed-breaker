@@ -1,4 +1,5 @@
 <script lang="ts">
+    import BlockerQuote from "$lib/components/BlockerQuote/BlockerQuote.svelte";
     import { getChromeStorage, setChromeStorage } from "./lib/chromeStorage";
     import { addInHomePageEventListener, addOutsideHomePageEventListener, addUrlChangedEventListener, addUrlExcludedListener } from "./lib/customEvents";
     import { formatTime } from "./lib/dateTimeHelper";
@@ -91,6 +92,8 @@
                 scrolling through feeds
             </p>
         </div>
+
+        <BlockerQuote class="mt-6" />
 
         {#if ENV.VITE_APP_MODE === 'development'}
             <div class="pt-4">
