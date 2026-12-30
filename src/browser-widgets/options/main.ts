@@ -1,17 +1,12 @@
 import { mount } from 'svelte';
+import '../../app.css';
 import App from './App.svelte';
+import { injectLocalFonts } from '$lib/injectLocalFonts';
 
+injectLocalFonts();
 
-export const initOptionsEntry = () => {    
-    setTimeout(() => {
-        console.log('initializing options entry...');
-        const elTarget = document.getElementById('appOptions');
-    
-        console.log('elTarget', elTarget);
-    
-        if (!elTarget) {
-            return;
-        }
-        mount(App, { target: elTarget as HTMLElement });
-    }, 100);
+const target = document.getElementById('appOptions');
+
+if (target) {
+    mount(App, { target });
 }

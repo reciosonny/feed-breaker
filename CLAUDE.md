@@ -11,6 +11,7 @@ A Chrome extension (Manifest V3) that blocks TikTok's addictive feed pages. It i
 ```bash
 pnpm install          # Install dependencies
 
+pnpm dev              # Dev server with live reload (CRXJS), writes a dev build to dist/
 pnpm build            # Production build (minified, no sourcemaps)
 pnpm build:dev        # Development build (sourcemaps, unminified)
 pnpm build:watch      # Development build with watch mode
@@ -18,11 +19,13 @@ pnpm build:watch      # Development build with watch mode
 pnpm check            # Type-check with svelte-check + tsc
 ```
 
-There are no tests. `pnpm dev` / `pnpm preview` are for standard Vite dev server use, but this extension runs as a Chrome content script — load it via `chrome://extensions` in developer mode, pointing to `browser-extensions/chrome/`.
+There are no tests. Load the extension via `chrome://extensions` in developer mode, pointing to `dist/`. With `pnpm dev` running, options page and overlay markup edits hot-update; style edits and changes to the blocking logic reload the page.
+
+`pnpm dev` and `pnpm build` both write to `dist/`. Stop the dev server before making a production build, otherwise it can overwrite it.
 
 ## Build Output
 
-Vite builds into `browser-extensions/chrome/dist/`. The manifest at `browser-extensions/chrome/manifest.json` references `./dist/index.js` and `./dist/index.css` as content scripts. After build, `options.html` is moved from deep inside `dist/` to `browser-extensions/chrome/options.html` by a custom Vite plugin (`MoveHtmlPlugin` in `vite.config.ts`).
+Vite with the CRXJS plugin (`@crxjs/vite-plugin`) builds the complete extension into `dist/`, including the generated `manifest.json`. The manifest source is `manifest.config.ts` at the project root, and its paths point at source files. Fonts and icons live in `public/`.
 
 ## Coding styles
 
@@ -45,8 +48,9 @@ Vite builds into `browser-extensions/chrome/dist/`. The manifest at `browser-ext
 
 ### Entry Points
 
-- **`src/main.ts`** — Content script entry. Detects whether running as a content script on tiktok.com or as the extension options page (`chrome-extension://` protocol), and mounts the appropriate Svelte app.
-- **`src/browser-widgets/options/main.ts`** — Options page entry (mounted from `src/main.ts` when on `chrome-extension://`).
+- **`src/main.ts`** — Content script entry for tiktok.com. Mounts the blocker overlay inside a Shadow DOM.
+- **`options.html`** + **`src/browser-widgets/options/main.ts`** — Options page and its entry.
+- **`src/background.ts`** — Service worker. Opens the options page when the toolbar icon is clicked.
 
 ### Core Content Script Flow
 

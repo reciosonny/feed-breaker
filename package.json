@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "VITE_APP_MODE=development vite",
     "build": "VITE_APP_MODE=production vite build",
     "build:dev": "NODE_ENV=development VITE_APP_MODE=development vite build --mode development",
     "build:watch": "NODE_ENV=development VITE_APP_MODE=development vite build --mode development --watch",
@@ -12,11 +12,13 @@
     "check": "svelte-check --tsconfig ./tsconfig.json && tsc -p tsconfig.node.json"
   },
   "devDependencies": {
+    "@crxjs/vite-plugin": "^3.0.0",
     "@sveltejs/vite-plugin-svelte": "4.0.0-next.8",
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.0.6",
     "@tsconfig/svelte": "^5.0.4",
     "@types/chrome": "^0.0.283",
+    "@types/node": "^22",
     "@types/tailwindcss": "^3.1.0",
     "autoprefixer": "^10.4.20",
     "bits-ui": "^1.1.0",
